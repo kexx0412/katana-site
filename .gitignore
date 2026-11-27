@@ -1,0 +1,13 @@
+# personal photos and reference images — not for the public site
+refs/
+
+# local drafts
+about-variants.html
+photo-variants.html
+
+# unused image
+assets/girl-1.png
+
+# editor / tool settings
+.claude/
+.DS_Store
