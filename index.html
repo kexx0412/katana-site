@@ -100,7 +100,7 @@
     filter:blur(calc(var(--eb) + var(--sb, 0px)));opacity:calc(var(--eo) * var(--so, 1));
     transition:--eb 1.8s var(--ease),--eo 1.4s ease}
   body.entered .hero-title{--eb:0px;--eo:1}
-  @media (max-width:760px){ .hero-title{right:16px;top:74%;font-size:15vw} }
+  @media (max-width:760px){ .hero-title{left:16px;right:auto;text-align:left;top:80%;font-size:13vw} }
   @property --eb{syntax:'<length>';inherits:false;initial-value:22px}
   @property --eo{syntax:'<number>';inherits:false;initial-value:0}
   .hero-title .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .26em;margin-bottom:-.18em}
