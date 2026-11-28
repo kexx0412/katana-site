@@ -92,15 +92,15 @@
 
   /* hero */
   .hero{height:100vh;min-height:600px}
-  .hero-title{position:absolute;z-index:0;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;
-    font-family:'UnifrakturCook',serif;font-size:clamp(78px,19vw,340px);line-height:.85;color:#fff;white-space:nowrap;font-weight:700;
+  .hero-title{position:absolute;z-index:0;left:auto;right:5vw;top:50%;transform:translateY(-50%);text-align:right;
+    font-family:'UnifrakturCook',serif;font-size:clamp(56px,10.5vw,230px);line-height:.85;color:#fff;white-space:nowrap;font-weight:700;
     will-change:transform,opacity,filter;pointer-events:none;user-select:none;
-    /* the name sits behind the sword like a background layer: slightly soft and dim.
-       --eb/--eo = entrance blur/opacity, --sb/--so = scroll blur/opacity (set from JS) */
-    color:#e4e4e4;--eb:22px;--eo:0;
+    /* --eb/--eo = entrance blur/opacity, --sb/--so = scroll blur/opacity (set from JS) */
+    color:#fff;--eb:22px;--eo:0;
     filter:blur(calc(var(--eb) + var(--sb, 0px)));opacity:calc(var(--eo) * var(--so, 1));
     transition:--eb 1.8s var(--ease),--eo 1.4s ease}
-  body.entered .hero-title{--eb:1.4px;--eo:.92}
+  body.entered .hero-title{--eb:0px;--eo:1}
+  @media (max-width:760px){ .hero-title{right:16px;top:74%;font-size:15vw} }
   @property --eb{syntax:'<length>';inherits:false;initial-value:22px}
   @property --eo{syntax:'<number>';inherits:false;initial-value:0}
   .hero-title .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .26em;margin-bottom:-.18em}
@@ -396,8 +396,8 @@ window.scrollTo({ top: 0, behavior: 'instant' });
     htQueued = false;
     const vh = Math.max(1, innerHeight || document.documentElement.clientHeight || 1);
     const y = Math.max(0, scrollY || 0), k = Math.min(y / (vh * 0.75), 1);
-    ht.style.transform = `translateY(calc(-50% + ${(y * 0.3).toFixed(1)}px)) scale(${(1 + k * 0.14).toFixed(3)})`;
-    ht.style.setProperty('--sb', (k * 26).toFixed(1) + 'px');
+    ht.style.transform = `translateY(calc(-50% + ${(y * 0.3).toFixed(1)}px)) scale(${(1 + k * 0.06).toFixed(3)})`;
+    ht.style.setProperty('--sb', (k * 10).toFixed(1) + 'px');
     ht.style.setProperty('--so', (1 - k * k).toFixed(3));
   };
   const queueHero = () => { if (!htQueued) { htQueued = true; requestAnimationFrame(updHero); } };
