@@ -92,15 +92,14 @@
 
   /* hero */
   .hero{height:100vh;min-height:600px}
-  .hero-title{position:absolute;z-index:0;left:auto;right:5vw;top:50%;transform:translateY(-50%);text-align:right;
-    font-family:'UnifrakturCook',serif;font-size:clamp(56px,10.5vw,230px);line-height:.85;color:#fff;white-space:nowrap;font-weight:700;
+  .hero-title{position:absolute;z-index:3;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;
+    font-family:'UnifrakturCook',serif;font-size:clamp(78px,19vw,340px);line-height:.85;color:#fff;white-space:nowrap;font-weight:700;
     will-change:transform,opacity,filter;pointer-events:none;user-select:none;
     /* --eb/--eo = entrance blur/opacity, --sb/--so = scroll blur/opacity (set from JS) */
     color:#fff;--eb:22px;--eo:0;
     filter:blur(calc(var(--eb) + var(--sb, 0px)));opacity:calc(var(--eo) * var(--so, 1));
     transition:--eb 1.8s var(--ease),--eo 1.4s ease}
   body.entered .hero-title{--eb:0px;--eo:1}
-  @media (max-width:760px){ .hero-title{left:16px;right:auto;text-align:left;top:80%;font-size:13vw} }
   @property --eb{syntax:'<length>';inherits:false;initial-value:22px}
   @property --eo{syntax:'<number>';inherits:false;initial-value:0}
   .hero-title .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .26em;margin-bottom:-.18em}
