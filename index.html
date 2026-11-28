@@ -394,12 +394,17 @@ window.scrollTo({ top: 0, behavior: 'instant' });
   let htQueued = false;
   const updHero = () => {
     htQueued = false;
-    const y = scrollY, k = Math.min(y / (innerHeight * 0.75), 1);
+    const vh = Math.max(1, innerHeight || document.documentElement.clientHeight || 1);
+    const y = Math.max(0, scrollY || 0), k = Math.min(y / (vh * 0.75), 1);
     ht.style.transform = `translateY(calc(-50% + ${(y * 0.3).toFixed(1)}px)) scale(${(1 + k * 0.14).toFixed(3)})`;
     ht.style.setProperty('--sb', (k * 26).toFixed(1) + 'px');
     ht.style.setProperty('--so', (1 - k * k).toFixed(3));
   };
-  addEventListener('scroll', () => { if (!htQueued) { htQueued = true; requestAnimationFrame(updHero); } }, { passive: true });
+  const queueHero = () => { if (!htQueued) { htQueued = true; requestAnimationFrame(updHero); } };
+  addEventListener('scroll', queueHero, { passive: true });
+  addEventListener('resize', queueHero);
+  addEventListener('load', queueHero);
+  addEventListener('site:enter', queueHero);
   updHero();
 })();
 </script>
