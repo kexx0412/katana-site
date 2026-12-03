@@ -283,6 +283,12 @@
   .pop .btns span{position:relative;text-align:center;padding:5px 0;border-radius:5px;border:1px solid #c9c9c9;font-weight:800;font-size:7.5px;transition:opacity .3s}
   .pop .btns .go{background:#000;color:#fff;border-color:#000}
   .pop .btns .go.busy{opacity:.45}
+  /* OneDesk clip: real app screenshots (demo data), crossfaded under a simulated cursor */
+  .clip .fr{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .35s ease}
+  .clip .fr.on{opacity:1}
+  .clip .fr.type{opacity:1;clip-path:inset(0 62.5% 0 0)}
+  .clip .fr.type.go{clip-path:inset(0 16% 0 0);transition:clip-path 1.9s steps(34)}
+  .clip .fr.type.full{clip-path:none}
   .cc{position:absolute;left:240px;top:210px;z-index:6;width:13px;height:18px;margin:-2px 0 0 -2px;transition-property:left,top;transition-timing-function:cubic-bezier(.6,0,.2,1);pointer-events:none}
   .cc svg{display:block;width:100%;height:100%;transition:transform .15s}
   .cc.dn svg{transform:scale(.8)}
@@ -359,6 +365,7 @@
         <div class="kv"><span data-i18n="age">возраст</span><b>18</b></div>
         <div class="kv"><span data-i18n="study">учёба</span><b data-i18n="kpi">КПИ</b></div>
         <div class="kv"><span data-i18n="job">работа</span><b>search</b></div>
+        <div class="kv"><span data-i18n="hobby">хобби</span><b>Claude Code ambassador</b></div>
         <div><span class="p">$</span><span class="cur"></span></div>
       </div>
     </div>
@@ -462,21 +469,21 @@ window.scrollTo({ top: 0, behavior: 'instant' });
   const I18N = {
     ru: { loading:'ЗАГРУЗКА', nav_about:'Обо мне', nav_work:'Проекты', nav_contact:'Контакты', scroll:'листай вниз',
       lbl_about:'Обо мне', name:'Артём', online:'на связи',
-      age:'Возраст', years:'лет', study:'Учёба', kpi:'КПИ', job:'Работа', lbl_work:'Проекты',
+      age:'Возраст', years:'лет', study:'Учёба', kpi:'КПИ', job:'Работа', hobby:'Хобби', lbl_work:'Проекты',
       st_t:'расширение для браузера · Gemini', od_t:'Telegram, WhatsApp и Viber в одном окне · Windows', wed:'Свадебный сайт', vpn:'Личный VPN', vpn_t:'свой сервер · VLESS · 3x-ui · Oracle Cloud', lbl_contact:'Связь', need:'Нужен <span class="o">сайт?</span>',
       needs:['Нужен <span class="o">сайт?</span>', 'Нужно <span class="o">приложение?</span>', 'Нужен <span class="o">софт?</span>'],
       need_sub:'Сделаю сайт, приложение или софт для тебя или твоего дела. Пиши, обсудим.',
       o1:'Сайт-визитка', o2:'Лендинг', o3:'Мобильное приложение', o4:'Настройка сервера', o5:'Telegram-бот', o6:'Программа для ПК', copy:'© 2026 Артём', top:'Наверх ↑' },
     ua: { loading:'ЗАВАНТАЖЕННЯ', nav_about:'Про мене', nav_work:'Проєкти', nav_contact:'Контакти', scroll:'гортай вниз',
       lbl_about:'Про мене', name:'Артем', online:'на звʼязку',
-      age:'Вік', years:'років', study:'Навчання', kpi:'КПІ', job:'Робота', lbl_work:'Проєкти',
+      age:'Вік', years:'років', study:'Навчання', kpi:'КПІ', job:'Робота', hobby:'Хобі', lbl_work:'Проєкти',
       st_t:'розширення для браузера · Gemini', od_t:'Telegram, WhatsApp і Viber в одному вікні · Windows', wed:'Весільний сайт', vpn:'Особистий VPN', vpn_t:'власний сервер · VLESS · 3x-ui · Oracle Cloud', lbl_contact:'Звʼязок', need:'Потрібен <span class="o">сайт?</span>',
       needs:['Потрібен <span class="o">сайт?</span>', 'Потрібен <span class="o">застосунок?</span>', 'Потрібен <span class="o">софт?</span>'],
       need_sub:'Зроблю сайт, застосунок або софт для тебе чи твоєї справи. Пиши, обговоримо.',
       o1:'Сайт-візитка', o2:'Лендинг', o3:'Мобільний застосунок', o4:'Налаштування сервера', o5:'Telegram-бот', o6:'Програма для ПК', copy:'© 2026 Артем', top:'Нагору ↑' },
     en: { loading:'LOADING', nav_about:'About', nav_work:'Projects', nav_contact:'Contact', scroll:'scroll down',
       lbl_about:'About', name:'Artem', online:'online',
-      age:'Age', years:'y.o.', study:'Study', kpi:'KPI', job:'Work', lbl_work:'Projects',
+      age:'Age', years:'y.o.', study:'Study', kpi:'KPI', job:'Work', hobby:'Hobby', lbl_work:'Projects',
       st_t:'browser extension · Gemini', od_t:'Telegram, WhatsApp and Viber in one window · Windows', wed:'Wedding site', vpn:'Personal VPN', vpn_t:'own server · VLESS · 3x-ui · Oracle Cloud', lbl_contact:'Contact', need:'Need a <span class="o">website?</span>',
       needs:['Need a <span class="o">website?</span>', 'Need an <span class="o">app?</span>', 'Need <span class="o">software?</span>'],
       need_sub:'I build websites, apps and software for you or your business. Message me and let’s talk.',
@@ -533,6 +540,7 @@ window.scrollTo({ top: 0, behavior: 'instant' });
         ru: 'Программа для Windows: рабочие Telegram, WhatsApp и Viber со всех телефонов фирмы в одном окне. Telegram и WhatsApp подключаются по QR, как веб-версии. Viber работает через отдельную копию в песочнице, а его чаты читаются распознаванием экрана. Своё ядро на Node.js и установщик.',
         ua: 'Програма для Windows: робочі Telegram, WhatsApp і Viber з усіх телефонів фірми в одному вікні. Telegram і WhatsApp підключаються по QR, як веб-версії. Viber працює через окрему копію в пісочниці, а його чати зчитуються розпізнаванням екрана. Власне ядро на Node.js та інсталятор.',
         en: 'A Windows app: a company’s work Telegram, WhatsApp and Viber from every phone in one window. Telegram and WhatsApp connect by QR, like their web versions. Viber runs as a separate copy in a sandbox, and its chats are read with screen recognition. Own Node.js core and installer.' },
+      clip: 'onedesk',
       act: { href: 'https://github.com/kexx0412/katana-site/releases/download/onedesk-0.1.0/OneDesk-Setup-0.1.0.exe', download: true,
         label: { ru: 'Скачать для Windows ↓', ua: 'Завантажити для Windows ↓', en: 'Download for Windows ↓' } },
     },
@@ -580,7 +588,7 @@ window.scrollTo({ top: 0, behavior: 'instant' });
     // (re)start the clip when the project or the language changes
     if (stopClip) { stopClip(); stopClip = null; }
     pmMedia.innerHTML = '';
-    if (p.clip) stopClip = makeClip(pmMedia, L);
+    if (p.clip) stopClip = p.clip === 'onedesk' ? makeOdClip(pmMedia) : makeClip(pmMedia, L);
     pmClipFor = key;
   }
   function openPM(key) {
@@ -682,6 +690,49 @@ window.scrollTo({ top: 0, behavior: 'instant' });
           prog.style.width = ((i + 1) / QUIZ.length * 100) + '%'; await wait(420);
         }
         await wait(300); fin.classList.add('on'); await wait(2200);
+        stage.style.opacity = '0'; await wait(550);
+      }
+    }
+    run().catch(() => {});
+    return () => { alive = false; ro.disconnect(); };
+  }
+
+  // ---------- OneDesk: real screenshots of the app with demo data; the cursor drives it ----------
+  function makeOdClip(host) {
+    const F = [1, 2, 3, 4, 5].map(n => `<img class="fr" src="assets/onedesk/f${n}.jpg" alt="" decoding="async">`).join('');
+    host.innerHTML = `<div class="clip"><div class="stage"><div class="scn">${F}
+      <div class="cc"><svg viewBox="0 0 13 18"><path d="M1 1v14l3.6-3.4 2.6 5.6 2.3-1-2.6-5.5H12z" fill="#fff" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/></svg><span class="rp"></span></div>
+    </div><div class="rec"><i></i>DEMO</div></div></div>`;
+    const clip = host.querySelector('.clip'), stage = host.querySelector('.stage'), scn = host.querySelector('.scn');
+    const fr = [...host.querySelectorAll('.fr')], cc = host.querySelector('.cc');
+    const fit = () => { stage.style.transform = `scale(${clip.clientWidth / 480})`; };
+    const ro = new ResizeObserver(fit); ro.observe(clip); fit();
+    let alive = true;
+    const wait = ms => new Promise((res, rej) => setTimeout(() => alive ? res() : rej(new Error('stop')), ms));
+    // targets in the 480x300 stage (screenshots are 800x500, so x0.6)
+    const P = { start: [300, 190], tab: [124, 15], row: [92, 142], input: [300, 280], send: [456, 280] };
+    const move = async (k, ms) => { cc.style.transitionDuration = ms + 'ms'; cc.style.left = P[k][0] + 'px'; cc.style.top = P[k][1] + 'px'; await wait(ms + 60); };
+    const click = async () => { cc.classList.remove('dn'); void cc.offsetWidth; cc.classList.add('dn'); await wait(220); cc.classList.remove('dn'); await wait(120); };
+    const show = i => fr.forEach((f, j) => f.classList.toggle('on', j === i));
+    const zoom = (on, ox, oy) => { if (on) scn.style.transformOrigin = `${ox} ${oy}`; scn.classList.toggle('zoom', on); };
+    function reset() {
+      cc.style.transitionDuration = '0ms'; cc.style.left = P.start[0] + 'px'; cc.style.top = P.start[1] + 'px';
+      fr[3].className = 'fr'; show(0); scn.classList.remove('zoom');
+    }
+    async function run() {
+      await Promise.all(fr.map(f => f.decode().catch(() => {})));
+      while (alive) {
+        reset(); await wait(60);
+        stage.style.opacity = '1'; await wait(1100);
+        await move('tab', 1000); await click(); show(1); await wait(900);
+        await move('row', 800); await click(); show(2); await wait(1000);
+        await move('input', 700); await click();
+        zoom(true, '100%', '100%'); await wait(900);
+        // reply "types itself": the real typed-in frame is revealed left to right
+        fr[3].className = 'fr type'; void fr[3].offsetWidth; fr[3].classList.add('go'); await wait(2000);
+        fr[3].classList.add('full'); await wait(400);
+        await move('send', 600); await click(); show(4); fr[3].className = 'fr'; await wait(900);
+        zoom(false); await wait(2600);
         stage.style.opacity = '0'; await wait(550);
       }
     }

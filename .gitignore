@@ -11,3 +11,6 @@ assets/girl-1.png
 # editor / tool settings
 .claude/
 .DS_Store
+
+# local OneDesk demo for screenshots
+_od_demo/
