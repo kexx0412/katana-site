@@ -191,6 +191,107 @@
   .rv{opacity:0;transform:translateY(50px);transition:opacity 1.1s var(--ease), transform 1.1s var(--ease)}
   .rv.in{opacity:1;transform:none}
   .rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+
+  /* ---------- project window ---------- */
+  .row[data-proj]{cursor:pointer}
+  .row[data-proj]:focus-visible{outline:1px solid #fff;outline-offset:-1px}
+  .pm{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:24px;visibility:hidden;pointer-events:none;transition:visibility 0s .55s}
+  .pm.open{visibility:visible;pointer-events:auto;transition:none}
+  .pm-back{position:absolute;inset:0;background:rgba(0,0,0,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .45s var(--ease)}
+  .pm.open .pm-back{opacity:1}
+  .pm-card{position:relative;width:min(1000px,100%);max-height:calc(100vh - 48px);overflow:auto;background:#050505;border:1px solid rgba(255,255,255,.22);
+    padding:60px 36px 34px;opacity:0;transform:translateY(34px) scale(.98);transition:opacity .45s var(--ease),transform .6s var(--ease)}
+  .pm.open .pm-card{opacity:1;transform:none}
+  .pm-x{position:absolute;top:14px;right:14px;width:38px;height:38px;border:1px solid var(--line);background:none;color:#fff;font:14px 'JetBrains Mono',monospace;cursor:pointer;transition:background .25s,color .25s}
+  .pm-x:hover{background:#fff;color:#000}
+  .pm-top{display:grid;grid-template-columns:1fr minmax(0,50%);gap:32px;align-items:end}
+  .pm-top.nomedia{grid-template-columns:1fr}
+  .pm-tags{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:16px;line-height:1.8}
+  .pm h3{font-family:'Anton','Oswald',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(42px,6vw,88px);line-height:.95}
+  .pm-desc{margin-top:30px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;line-height:1.85;color:#cfcfcf;max-width:780px}
+  .pm-act{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+  .pm-act:empty{display:none}
+  .pm-act a{border:1px solid #fff;padding:13px 20px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;transition:background .3s,color .3s}
+  .pm-act a:hover{background:#fff;color:#000}
+  @media (max-width:760px){
+    .pm{padding:10px;place-items:end center}
+    .pm-card{padding:58px 18px 24px;max-height:calc(100dvh - 20px)}
+    .pm-top{grid-template-columns:1fr;gap:22px}
+    .pm-media{order:-1}
+    .pm-desc{font-size:13px;margin-top:22px;padding-top:18px}
+  }
+
+  /* ---------- simulated demo clip (plays by itself) ---------- */
+  .clip{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;border:1px solid rgba(255,255,255,.22);background:#080808}
+  .clip .stage{position:absolute;left:0;top:0;width:480px;height:300px;transform-origin:0 0;opacity:0;transition:opacity .45s ease}
+  .clip .scn{position:absolute;inset:0;transform-origin:100% 0;transition:transform 1s var(--ease)}
+  .clip .scn.zoom{transform:scale(1.55)}
+  .clip .rec{position:absolute;right:9px;top:7px;z-index:5;font:8px 'JetBrains Mono',monospace;letter-spacing:.2em;color:#fff;opacity:.55;display:flex;gap:5px;align-items:center}
+  .clip .rec i{width:6px;height:6px;border-radius:50%;background:var(--red);animation:recb 1.2s steps(2) infinite}
+  @keyframes recb{50%{opacity:0}}
+  .bw{position:absolute;inset:0;display:flex;flex-direction:column;background:#101010;font:9px/1.35 'JetBrains Mono',monospace;color:#d8d8d8}
+  .bw-tabs{position:relative;height:22px;background:#070707;display:flex;align-items:flex-end;padding-left:46px}
+  .bw-tabs b{position:absolute;left:10px;top:8px;display:flex;gap:4px}
+  .bw-tabs b i{width:6px;height:6px;border-radius:50%;background:#3a3a3a}
+  .bw-tab{height:16px;padding:0 12px;background:#181818;border-radius:5px 5px 0 0;font-size:7.5px;display:flex;align-items:center;color:#aaa}
+  .bw-bar{position:relative;height:26px;background:#181818;display:flex;align-items:center;gap:6px;padding:0 8px;border-bottom:1px solid #262626}
+  .bw-url{flex:1;height:16px;border-radius:8px;background:#0b0b0b;font-size:7.5px;color:#7d7d7d;display:flex;align-items:center;padding:0 9px;white-space:nowrap;overflow:hidden}
+  .bw-ico{position:relative;width:17px;height:17px;border-radius:4px;display:grid;place-items:center;font-size:9px;color:#9a9a9a;flex:none}
+  .bw-ico.ts{background:#fff;color:#000;font-weight:800;font-size:6.5px;letter-spacing:.02em;transition:box-shadow .3s}
+  .bw-ico.ts.hit{box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+  .bw-body{position:relative;flex:1;display:flex;min-height:0}
+  .pg{position:relative;flex:1;padding:10px 18px;overflow:hidden}
+  .pg-h{font:700 13px 'JetBrains Mono',monospace;color:#fff;letter-spacing:.02em}
+  .pg-s{font-size:7.5px;color:#777;margin:2px 0 8px}
+  .pg-prog{position:relative;height:2px;background:#262626;margin-bottom:9px}
+  .pg-prog i{position:absolute;left:0;top:0;bottom:0;width:0;background:#fff;transition:width .5s var(--ease)}
+  .q{position:relative;padding:5px 0 6px;border-top:1px solid #1f1f1f}
+  .q .qt{font-size:8.5px;color:#cfcfcf;margin-bottom:5px}
+  .q .qt b{color:#777;font-weight:400;margin-right:4px}
+  .q .ok{position:absolute;right:0;top:6px;font-size:8px;color:#fff;opacity:0;transform:scale(.4);transition:opacity .3s,transform .4s var(--ease)}
+  .q.done .ok{opacity:1;transform:none}
+  .o{position:relative;display:inline-flex;gap:4px;align-items:center;padding:2px 7px;border:1px solid #2c2c2c;border-radius:4px;margin-right:4px;font-size:8px;color:#9a9a9a;transition:border-color .3s,color .3s,background .3s}
+  .o i{width:7px;height:7px;border:1px solid #666;border-radius:50%;transition:background .3s,border-color .3s}
+  .o.sel{border-color:#fff;color:#fff;background:#1d1d1d}
+  .o.sel i{border-color:#fff;background:#fff;box-shadow:inset 0 0 0 1.5px #1d1d1d}
+  .gm{position:relative;width:0;flex:none;overflow:hidden;background:#0a0a0a;border-left:1px solid #262626;transition:width .7s var(--ease)}
+  .gm.on{width:150px}
+  .gm-in{width:150px;padding:9px 9px 0;display:flex;flex-direction:column;height:100%}
+  .gm-h{font-size:8.5px;color:#fff;letter-spacing:.06em;margin-bottom:8px;display:flex;gap:5px;align-items:center}
+  .gm-h i{font-style:normal;font-size:10px}
+  .gm-log{display:flex;flex-direction:column;gap:4px;justify-content:flex-end;flex:1;overflow:hidden;padding-bottom:9px}
+  .bb{max-width:118px;padding:3px 6px;border-radius:6px;font-size:7.5px;animation:bbin .3s var(--ease) both}
+  .bb.u{align-self:flex-end;background:#222;color:#bdbdbd}
+  .bb.a{align-self:flex-start;background:#fff;color:#000;font-weight:700}
+  .bb.t{align-self:flex-start;background:#1a1a1a;color:#888;letter-spacing:.15em}
+  @keyframes bbin{from{opacity:0;transform:translateY(5px)}}
+  .pop{position:absolute;right:6px;top:52px;width:168px;z-index:3;background:#f3f3f3;color:#000;border-radius:7px;padding:9px;box-shadow:0 12px 30px rgba(0,0,0,.6);
+    opacity:0;transform:translateY(-6px) scale(.95);transform-origin:top right;transition:opacity .35s,transform .45s var(--ease);font-size:7.5px}
+  .pop.on{opacity:1;transform:none}
+  .pop .ph{font-weight:800;font-size:9.5px;margin-bottom:7px}
+  .pop .pl{font-size:6.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin-bottom:3px}
+  .pop .seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #c9c9c9;border-radius:5px;overflow:hidden;margin-bottom:7px}
+  .pop .seg span{position:relative;text-align:center;padding:4px 0;font-weight:700;font-size:6.8px;transition:background .3s,color .3s}
+  .pop .seg span + span{border-left:1px solid #c9c9c9}
+  .pop .seg span.on{background:#000;color:#fff}
+  .pop .tg{position:relative;display:flex;justify-content:space-between;align-items:center;padding:3px 0;font-size:7px}
+  .pop .tg u{position:relative;width:18px;height:10px;border-radius:5px;background:#c9c9c9;transition:background .3s}
+  .pop .tg u::after{content:'';position:absolute;left:1px;top:1px;width:8px;height:8px;border-radius:50%;background:#fff;transition:transform .3s var(--ease)}
+  .pop .tg.on u{background:#000}
+  .pop .tg.on u::after{transform:translateX(8px)}
+  .pop .btns{display:grid;grid-template-columns:2fr 1fr;gap:5px;margin-top:7px}
+  .pop .btns span{position:relative;text-align:center;padding:5px 0;border-radius:5px;border:1px solid #c9c9c9;font-weight:800;font-size:7.5px;transition:opacity .3s}
+  .pop .btns .go{background:#000;color:#fff;border-color:#000}
+  .pop .btns .go.busy{opacity:.45}
+  .cc{position:absolute;left:240px;top:210px;z-index:6;width:13px;height:18px;margin:-2px 0 0 -2px;transition-property:left,top;transition-timing-function:cubic-bezier(.6,0,.2,1);pointer-events:none}
+  .cc svg{display:block;width:100%;height:100%;transition:transform .15s}
+  .cc.dn svg{transform:scale(.8)}
+  .cc .rp{position:absolute;left:2px;top:2px;width:22px;height:22px;margin:-11px 0 0 -11px;border:1.5px solid #fff;border-radius:50%;opacity:0}
+  .cc.dn .rp{animation:rp .5s ease-out}
+  @keyframes rp{from{opacity:.9;transform:scale(.3)}to{opacity:0;transform:scale(1.4)}}
+  .fin{position:absolute;left:50%;top:50%;z-index:7;transform:translate(-50%,-50%) scale(.9);opacity:0;background:#fff;color:#000;padding:9px 16px;
+    font:800 12px 'JetBrains Mono',monospace;letter-spacing:.08em;transition:opacity .35s,transform .5s var(--ease)}
+  .fin.on{opacity:1;transform:translate(-50%,-50%)}
 </style>
 </head>
 <body class="loading">
@@ -268,9 +369,10 @@
     <div class="label rv" data-i18n="lbl_work">Проекты</div>
     <div class="rows">
       <!-- new projects go on top; VPN stays last -->
-      <a class="row p rv" href="https://github.com/kexx0412/katana-site/releases/download/onedesk-0.1.0/OneDesk-Setup-0.1.0.exe" download><h3>OneDesk</h3><span class="t" data-i18n="od_t">Telegram, WhatsApp и Viber в одном окне · Windows · скачать ↓</span></a>
-      <a class="row p rv" href="https://weddingsite.website" target="_blank" rel="noopener"><h3 data-i18n="wed">Свадебный сайт</h3><span class="t">weddingsite.website ↗</span></a>
-      <div class="row p rv"><h3 data-i18n="vpn">Личный VPN</h3><span class="t" data-i18n="vpn_t">свой сервер · VLESS · 3x-ui · Oracle Cloud</span></div>
+      <div class="row p rv" data-proj="solver" role="button" tabindex="0"><h3>Test Solver</h3><span class="t" data-i18n="st_t">расширение для браузера · Gemini</span></div>
+      <div class="row p rv" data-proj="onedesk" role="button" tabindex="0"><h3>OneDesk</h3><span class="t" data-i18n="od_t">Telegram, WhatsApp и Viber в одном окне · Windows</span></div>
+      <div class="row p rv" data-proj="wedding" role="button" tabindex="0"><h3 data-i18n="wed">Свадебный сайт</h3><span class="t">weddingsite.website</span></div>
+      <div class="row p rv" data-proj="vpn" role="button" tabindex="0"><h3 data-i18n="vpn">Личный VPN</h3><span class="t" data-i18n="vpn_t">свой сервер · VLESS · 3x-ui · Oracle Cloud</span></div>
     </div>
   </section>
 
@@ -293,6 +395,20 @@
   <span data-i18n="copy">© 2026 Артём</span>
   <a href="#top" data-i18n="top">Наверх ↑</a>
 </footer>
+
+<!-- ================= PROJECT WINDOW ================= -->
+<div class="pm" id="pm" aria-hidden="true">
+  <div class="pm-back" data-close></div>
+  <div class="pm-card" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <button class="pm-x" data-close aria-label="Close">✕</button>
+    <div class="pm-top" id="pmTop">
+      <div class="pm-head"><div class="pm-tags" id="pmTags"></div><h3 id="pmTitle"></h3></div>
+      <div class="pm-media" id="pmMedia"></div>
+    </div>
+    <p class="pm-desc" id="pmDesc"></p>
+    <div class="pm-act" id="pmAct"></div>
+  </div>
+</div>
 
 <!-- ================= UI SCRIPT ================= -->
 <script>
@@ -347,27 +463,28 @@ window.scrollTo({ top: 0, behavior: 'instant' });
     ru: { loading:'ЗАГРУЗКА', nav_about:'Обо мне', nav_work:'Проекты', nav_contact:'Контакты', scroll:'листай вниз',
       lbl_about:'Обо мне', name:'Артём', online:'на связи',
       age:'Возраст', years:'лет', study:'Учёба', kpi:'КПИ', job:'Работа', lbl_work:'Проекты',
-      od_t:'Telegram, WhatsApp и Viber в одном окне · Windows · скачать ↓', wed:'Свадебный сайт', vpn:'Личный VPN', vpn_t:'свой сервер · VLESS · 3x-ui · Oracle Cloud', lbl_contact:'Связь', need:'Нужен <span class="o">сайт?</span>',
+      st_t:'расширение для браузера · Gemini', od_t:'Telegram, WhatsApp и Viber в одном окне · Windows', wed:'Свадебный сайт', vpn:'Личный VPN', vpn_t:'свой сервер · VLESS · 3x-ui · Oracle Cloud', lbl_contact:'Связь', need:'Нужен <span class="o">сайт?</span>',
       needs:['Нужен <span class="o">сайт?</span>', 'Нужно <span class="o">приложение?</span>', 'Нужен <span class="o">софт?</span>'],
       need_sub:'Сделаю сайт, приложение или софт для тебя или твоего дела. Пиши, обсудим.',
       o1:'Сайт-визитка', o2:'Лендинг', o3:'Мобильное приложение', o4:'Настройка сервера', o5:'Telegram-бот', o6:'Программа для ПК', copy:'© 2026 Артём', top:'Наверх ↑' },
     ua: { loading:'ЗАВАНТАЖЕННЯ', nav_about:'Про мене', nav_work:'Проєкти', nav_contact:'Контакти', scroll:'гортай вниз',
       lbl_about:'Про мене', name:'Артем', online:'на звʼязку',
       age:'Вік', years:'років', study:'Навчання', kpi:'КПІ', job:'Робота', lbl_work:'Проєкти',
-      od_t:'Telegram, WhatsApp і Viber в одному вікні · Windows · завантажити ↓', wed:'Весільний сайт', vpn:'Особистий VPN', vpn_t:'власний сервер · VLESS · 3x-ui · Oracle Cloud', lbl_contact:'Звʼязок', need:'Потрібен <span class="o">сайт?</span>',
+      st_t:'розширення для браузера · Gemini', od_t:'Telegram, WhatsApp і Viber в одному вікні · Windows', wed:'Весільний сайт', vpn:'Особистий VPN', vpn_t:'власний сервер · VLESS · 3x-ui · Oracle Cloud', lbl_contact:'Звʼязок', need:'Потрібен <span class="o">сайт?</span>',
       needs:['Потрібен <span class="o">сайт?</span>', 'Потрібен <span class="o">застосунок?</span>', 'Потрібен <span class="o">софт?</span>'],
       need_sub:'Зроблю сайт, застосунок або софт для тебе чи твоєї справи. Пиши, обговоримо.',
       o1:'Сайт-візитка', o2:'Лендинг', o3:'Мобільний застосунок', o4:'Налаштування сервера', o5:'Telegram-бот', o6:'Програма для ПК', copy:'© 2026 Артем', top:'Нагору ↑' },
     en: { loading:'LOADING', nav_about:'About', nav_work:'Projects', nav_contact:'Contact', scroll:'scroll down',
       lbl_about:'About', name:'Artem', online:'online',
       age:'Age', years:'y.o.', study:'Study', kpi:'KPI', job:'Work', lbl_work:'Projects',
-      od_t:'Telegram, WhatsApp and Viber in one window · Windows · download ↓', wed:'Wedding site', vpn:'Personal VPN', vpn_t:'own server · VLESS · 3x-ui · Oracle Cloud', lbl_contact:'Contact', need:'Need a <span class="o">website?</span>',
+      st_t:'browser extension · Gemini', od_t:'Telegram, WhatsApp and Viber in one window · Windows', wed:'Wedding site', vpn:'Personal VPN', vpn_t:'own server · VLESS · 3x-ui · Oracle Cloud', lbl_contact:'Contact', need:'Need a <span class="o">website?</span>',
       needs:['Need a <span class="o">website?</span>', 'Need an <span class="o">app?</span>', 'Need <span class="o">software?</span>'],
       need_sub:'I build websites, apps and software for you or your business. Message me and let’s talk.',
       o1:'Business card site', o2:'Landing page', o3:'Mobile app', o4:'Server setup', o5:'Telegram bot', o6:'Desktop software', copy:'© 2026 Artem', top:'Back to top ↑' },
   };
   const HTML_LANG = { ru: 'ru', ua: 'uk', en: 'en' };
   let curLang = 'ru', needIdx = 0;
+  var pmCur = null; // project shown in the window (var: setLang runs before the window code below)
   function setLang(l) {
     const d = I18N[l] || I18N.ru;
     curLang = I18N[l] ? l : 'ru';
@@ -375,6 +492,7 @@ window.scrollTo({ top: 0, behavior: 'instant' });
     document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
     document.documentElement.lang = HTML_LANG[l] || 'ru';
     try { localStorage.setItem('lang', l); } catch (e) {}
+    if (pmCur) renderPM(pmCur);
   }
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
   let startLang = 'ru';
@@ -397,6 +515,179 @@ window.scrollTo({ top: 0, behavior: 'instant' });
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { threshold: 0.15 });
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // ---------- project window: click a project → description + (optional) demo clip ----------
+  const PROJ = {
+    solver: {
+      title: 'Test Solver', clip: 'solver',
+      tags: { ru: 'Chrome / Brave · Gemini · JavaScript · не в открытом доступе', ua: 'Chrome / Brave · Gemini · JavaScript · не у відкритому доступі', en: 'Chrome / Brave · Gemini · JavaScript · not public' },
+      desc: {
+        ru: 'Расширение для Chrome и Brave, которое связывает страницу теста с Gemini. Само находит вопросы и определяет тип задания, отправляет их в Gemini прямо в браузере (без API-ключа), просит перепроверить и проставляет ответы: выбор, соответствия, сортировку перетаскиванием через отладчик Chrome, пропуски, эссе, вопросы с аудио и картинками. Работает с Google Формами, Classtime и Moodle. Финальную отправку всегда делает человек.',
+        ua: 'Розширення для Chrome і Brave, яке зʼєднує сторінку тесту з Gemini. Само знаходить питання й визначає тип завдання, надсилає їх у Gemini просто в браузері (без API-ключа), просить перевірити й проставляє відповіді: вибір, відповідності, сортування перетягуванням через налагоджувач Chrome, пропуски, есе, питання з аудіо та картинками. Працює з Google Формами, Classtime і Moodle. Фінальне надсилання завжди робить людина.',
+        en: 'A Chrome and Brave extension that connects a quiz page to Gemini. It finds the questions and detects the task type, sends them to Gemini right in the browser (no API key), asks it to double-check and fills in the answers: multiple choice, matching, drag-and-drop sorting through the Chrome debugger, gaps, essays, questions with audio and images. Works with Google Forms, Classtime and Moodle. The final submit is always done by a human.' },
+    },
+    onedesk: {
+      title: 'OneDesk',
+      tags: { ru: 'Windows · Node.js · Telegram · WhatsApp · Viber', ua: 'Windows · Node.js · Telegram · WhatsApp · Viber', en: 'Windows · Node.js · Telegram · WhatsApp · Viber' },
+      desc: {
+        ru: 'Программа для Windows: рабочие Telegram, WhatsApp и Viber со всех телефонов фирмы в одном окне. Telegram и WhatsApp подключаются по QR, как веб-версии. Viber работает через отдельную копию в песочнице, а его чаты читаются распознаванием экрана. Своё ядро на Node.js и установщик.',
+        ua: 'Програма для Windows: робочі Telegram, WhatsApp і Viber з усіх телефонів фірми в одному вікні. Telegram і WhatsApp підключаються по QR, як веб-версії. Viber працює через окрему копію в пісочниці, а його чати зчитуються розпізнаванням екрана. Власне ядро на Node.js та інсталятор.',
+        en: 'A Windows app: a company’s work Telegram, WhatsApp and Viber from every phone in one window. Telegram and WhatsApp connect by QR, like their web versions. Viber runs as a separate copy in a sandbox, and its chats are read with screen recognition. Own Node.js core and installer.' },
+      act: { href: 'https://github.com/kexx0412/katana-site/releases/download/onedesk-0.1.0/OneDesk-Setup-0.1.0.exe', download: true,
+        label: { ru: 'Скачать для Windows ↓', ua: 'Завантажити для Windows ↓', en: 'Download for Windows ↓' } },
+    },
+    wedding: {
+      titleKey: 'wed',
+      tags: { ru: 'HTML · CSS · JavaScript', ua: 'HTML · CSS · JavaScript', en: 'HTML · CSS · JavaScript' },
+      desc: {
+        ru: 'Свадебные онлайн-приглашения под ключ: конверт, который открывается, анкета для гостей, таймер до свадьбы, программа дня и карта.',
+        ua: 'Весільні онлайн-запрошення під ключ: конверт, що відкривається, анкета для гостей, таймер до весілля, програма дня і мапа.',
+        en: 'Turnkey online wedding invitations: an envelope that opens, a guest RSVP form, a countdown, the day’s schedule and a map.' },
+      act: { href: 'https://weddingsite.website', blank: true, label: { ru: 'Открыть сайт ↗', ua: 'Відкрити сайт ↗', en: 'Open site ↗' } },
+    },
+    vpn: {
+      titleKey: 'vpn',
+      tags: { ru: 'Linux · Oracle Cloud · VLESS · 3x-ui', ua: 'Linux · Oracle Cloud · VLESS · 3x-ui', en: 'Linux · Oracle Cloud · VLESS · 3x-ui' },
+      desc: {
+        ru: 'Свой VPN-сервер в Oracle Cloud (Амстердам). Протокол VLESS, управление через панель 3x-ui. Поднял и настроил сам, пользуюсь сам.',
+        ua: 'Власний VPN-сервер в Oracle Cloud (Амстердам). Протокол VLESS, керування через панель 3x-ui. Підняв і налаштував сам, користуюся сам.',
+        en: 'My own VPN server on Oracle Cloud (Amsterdam). VLESS protocol, managed through the 3x-ui panel. Set up and configured by me, for my own use.' },
+    },
+  };
+  const pm = document.getElementById('pm');
+  const pmTop = document.getElementById('pmTop'), pmMedia = document.getElementById('pmMedia');
+  const pmTitle = document.getElementById('pmTitle'), pmTags = document.getElementById('pmTags');
+  const pmDesc = document.getElementById('pmDesc'), pmAct = document.getElementById('pmAct');
+  let stopClip = null, pmClipFor = null, pmLastFocus = null;
+  const bigOnHover = el => {
+    el.addEventListener('mouseenter', () => cur.classList.add('big'));
+    el.addEventListener('mouseleave', () => cur.classList.remove('big'));
+  };
+  function renderPM(key) {
+    const p = PROJ[key], L = curLang;
+    pmTitle.textContent = p.titleKey ? I18N[L][p.titleKey] : p.title;
+    pmTags.textContent = p.tags[L];
+    pmDesc.textContent = p.desc[L];
+    pmAct.innerHTML = '';
+    if (p.act) {
+      const a = document.createElement('a');
+      a.href = p.act.href; a.textContent = p.act.label[L];
+      if (p.act.download) a.setAttribute('download', '');
+      if (p.act.blank) { a.target = '_blank'; a.rel = 'noopener'; }
+      bigOnHover(a); pmAct.appendChild(a);
+    }
+    pmTop.classList.toggle('nomedia', !p.clip);
+    // (re)start the clip when the project or the language changes
+    if (stopClip) { stopClip(); stopClip = null; }
+    pmMedia.innerHTML = '';
+    if (p.clip) stopClip = makeClip(pmMedia, L);
+    pmClipFor = key;
+  }
+  function openPM(key) {
+    pmLastFocus = document.activeElement;
+    pmCur = key; renderPM(key);
+    pm.classList.add('open'); pm.setAttribute('aria-hidden', 'false');
+    document.documentElement.style.overflow = 'hidden';
+    cur.classList.remove('big');
+    setTimeout(() => pm.querySelector('.pm-x').focus({ preventScroll: true }), 50);
+  }
+  function closePM() {
+    if (!pmCur) return;
+    pmCur = null;
+    pm.classList.remove('open'); pm.setAttribute('aria-hidden', 'true');
+    document.documentElement.style.overflow = '';
+    if (stopClip) { stopClip(); stopClip = null; }
+    setTimeout(() => { if (!pmCur) pmMedia.innerHTML = ''; }, 600);
+    if (pmLastFocus && pmLastFocus.focus) pmLastFocus.focus({ preventScroll: true });
+  }
+  document.querySelectorAll('.row[data-proj]').forEach(r => {
+    r.addEventListener('click', () => openPM(r.dataset.proj));
+    r.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPM(r.dataset.proj); } });
+  });
+  pm.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closePM));
+  bigOnHover(pm.querySelector('.pm-x'));
+  addEventListener('keydown', e => { if (e.key === 'Escape') closePM(); });
+
+  // ---------- simulated demo: browser → click the extension → zoom → pick options → Start → Gemini answers the quiz ----------
+  const CLIP_L = {
+    ru: { where: 'Где тест', auto: 'Сам листать страницы', dbl: 'Перепроверка ответов', start: '▶ Старт', stop: '■ Стоп', busy: 'Работаю…', sub: '4 вопроса · English', done: 'ГОТОВО · 4/4', tab: 'English test' },
+    ua: { where: 'Де тест', auto: 'Гортати сторінки самому', dbl: 'Перевірка відповідей', start: '▶ Старт', stop: '■ Стоп', busy: 'Працюю…', sub: '4 питання · English', done: 'ГОТОВО · 4/4', tab: 'English test' },
+    en: { where: 'Test on', auto: 'Turn pages by itself', dbl: 'Double-check answers', start: '▶ Start', stop: '■ Stop', busy: 'Working…', sub: '4 questions · English', done: 'DONE · 4/4', tab: 'English test' },
+  };
+  const QUIZ = [
+    ['She ___ to school every day.', ['go', 'goes', 'going'], 1],
+    ['I have lived here ___ 2019.', ['for', 'from', 'since'], 2],
+    ['If it rains, we ___ at home.', ['will stay', 'stayed', 'stay'], 0],
+    ['The book was ___ by Orwell.', ['wrote', 'written', 'write'], 1],
+  ];
+  function makeClip(host, lang) {
+    const T = CLIP_L[lang] || CLIP_L.ru;
+    host.innerHTML = `<div class="clip"><div class="stage"><div class="scn">
+      <div class="bw">
+        <div class="bw-tabs"><b><i></i><i></i><i></i></b><div class="bw-tab">${T.tab}</div></div>
+        <div class="bw-bar"><span class="bw-ico">‹</span><span class="bw-ico">↻</span>
+          <div class="bw-url">docs.google.com/forms/d/…/viewform</div>
+          <span class="bw-ico ts">TS</span><span class="bw-ico">⋮</span></div>
+        <div class="bw-body">
+          <div class="pg"><div class="pg-h">English Test</div><div class="pg-s">${T.sub}</div><div class="pg-prog"><i></i></div>
+            ${QUIZ.map((q, i) => `<div class="q"><div class="qt"><b>${i + 1}.</b>${q[0]}</div>${q[1].map(o => `<span class="o"><i></i>${o}</span>`).join('')}<span class="ok">✓</span></div>`).join('')}
+          </div>
+          <div class="gm"><div class="gm-in"><div class="gm-h"><i>✦</i>Gemini</div><div class="gm-log"></div></div></div>
+        </div>
+      </div>
+      <div class="pop"><div class="ph">Test Solver</div><div class="pl">${T.where}</div>
+        <div class="seg"><span>Forms</span><span>Classtime</span><span class="on">Moodle</span></div>
+        <div class="tg on"><span>${T.auto}</span><u></u></div><div class="tg tg2"><span>${T.dbl}</span><u></u></div>
+        <div class="btns"><span class="go">${T.start}</span><span>${T.stop}</span></div></div>
+      <div class="cc"><svg viewBox="0 0 13 18"><path d="M1 1v14l3.6-3.4 2.6 5.6 2.3-1-2.6-5.5H12z" fill="#fff" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/></svg><span class="rp"></span></div>
+      <div class="fin">${T.done}</div>
+    </div><div class="rec"><i></i>DEMO</div></div></div>`;
+    const clip = host.querySelector('.clip'), stage = host.querySelector('.stage'), scn = host.querySelector('.scn');
+    const $c = s => host.querySelector(s), $$c = s => [...host.querySelectorAll(s)];
+    const cc = $c('.cc'), ts = $c('.bw-ico.ts'), pop = $c('.pop'), gm = $c('.gm'), log = $c('.gm-log');
+    const segs = $$c('.seg span'), tg2 = $c('.tg2'), go = $c('.go'), prog = $c('.pg-prog i'), fin = $c('.fin'), qs = $$c('.q');
+    const fit = () => { stage.style.transform = `scale(${clip.clientWidth / 480})`; };
+    const ro = new ResizeObserver(fit); ro.observe(clip); fit();
+    let alive = true;
+    const wait = ms => new Promise((res, rej) => setTimeout(() => alive ? res() : rej(new Error('stop')), ms));
+    // centre of an element in scene coordinates (offsets ignore the zoom transform)
+    const at = el => { let x = 0, y = 0, e = el; while (e && e !== scn) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return [x + el.offsetWidth / 2, y + el.offsetHeight / 2]; };
+    const move = async (el, ms) => { const [x, y] = at(el); cc.style.transitionDuration = ms + 'ms'; cc.style.left = x + 'px'; cc.style.top = y + 'px'; await wait(ms + 60); };
+    const moveXY = async (x, y, ms) => { cc.style.transitionDuration = ms + 'ms'; cc.style.left = x + 'px'; cc.style.top = y + 'px'; await wait(ms + 60); };
+    const click = async () => { cc.classList.remove('dn'); void cc.offsetWidth; cc.classList.add('dn'); await wait(220); cc.classList.remove('dn'); await wait(120); };
+    const say = (cls, text) => { const b = document.createElement('div'); b.className = 'bb ' + cls; b.textContent = text; log.appendChild(b); while (log.children.length > 9) log.firstChild.remove(); return b; };
+    function reset() {
+      cc.style.transitionDuration = '0ms'; cc.style.left = '230px'; cc.style.top = '215px';
+      scn.classList.remove('zoom'); pop.classList.remove('on'); gm.classList.remove('on'); fin.classList.remove('on'); ts.classList.remove('hit');
+      segs.forEach((s, i) => s.classList.toggle('on', i === 2)); tg2.classList.remove('on'); go.classList.remove('busy'); go.textContent = T.start;
+      $$c('.o').forEach(o => o.classList.remove('sel')); qs.forEach(q => q.classList.remove('done')); prog.style.width = '0'; log.innerHTML = '';
+    }
+    async function run() {
+      while (alive) {
+        reset(); await wait(60);
+        stage.style.opacity = '1'; await wait(700);
+        await move(ts, 1100); ts.classList.add('hit'); await click();
+        scn.classList.add('zoom'); pop.classList.add('on'); await wait(1000);
+        await move(segs[0], 700); await click(); segs.forEach((s, i) => s.classList.toggle('on', i === 0)); await wait(350);
+        await move(tg2.querySelector('u'), 600); await click(); tg2.classList.add('on'); await wait(350);
+        await move(go, 600); await click(); go.classList.add('busy'); go.textContent = T.busy; await wait(550);
+        pop.classList.remove('on'); ts.classList.remove('hit'); scn.classList.remove('zoom'); await wait(500);
+        gm.classList.add('on'); moveXY(70, 285, 900); await wait(800);
+        for (let i = 0; i < QUIZ.length; i++) {
+          const [text, opts, right] = QUIZ[i];
+          say('u', `${i + 1}. ${text}`); await wait(280);
+          const typing = say('t', '• • •'); await wait(620); typing.remove();
+          say('a', opts[right]); await wait(260);
+          qs[i].querySelectorAll('.o')[right].classList.add('sel'); qs[i].classList.add('done');
+          prog.style.width = ((i + 1) / QUIZ.length * 100) + '%'; await wait(420);
+        }
+        await wait(300); fin.classList.add('on'); await wait(2200);
+        stage.style.opacity = '0'; await wait(550);
+      }
+    }
+    run().catch(() => {});
+    return () => { alive = false; ro.disconnect(); };
+  }
 
   // hero title parallax
   const ht = document.getElementById('heroTitle');
