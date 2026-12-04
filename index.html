@@ -215,7 +215,7 @@
   .pm-act a:hover{background:#fff;color:#000}
   @media (max-width:760px){
     .pm{padding:10px;place-items:end center}
-    .pm-card{padding:58px 18px 24px;max-height:calc(100dvh - 20px)}
+    .pm-card{padding:58px 18px 24px;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px)}
     .pm-top{grid-template-columns:1fr;gap:22px}
     .pm-media{order:-1}
     .pm-desc{font-size:13px;margin-top:22px;padding-top:18px}
@@ -229,78 +229,92 @@
   .clip .rec{position:absolute;right:9px;top:7px;z-index:5;font:8px 'JetBrains Mono',monospace;letter-spacing:.2em;color:#fff;opacity:.55;display:flex;gap:5px;align-items:center}
   .clip .rec i{width:6px;height:6px;border-radius:50%;background:var(--red);animation:recb 1.2s steps(2) infinite}
   @keyframes recb{50%{opacity:0}}
-  .bw{position:absolute;inset:0;display:flex;flex-direction:column;background:#101010;font:9px/1.35 'JetBrains Mono',monospace;color:#d8d8d8}
-  .bw-tabs{position:relative;height:22px;background:#070707;display:flex;align-items:flex-end;padding-left:46px}
-  .bw-tabs b{position:absolute;left:10px;top:8px;display:flex;gap:4px}
-  .bw-tabs b i{width:6px;height:6px;border-radius:50%;background:#3a3a3a}
-  .bw-tab{height:16px;padding:0 12px;background:#181818;border-radius:5px 5px 0 0;font-size:7.5px;display:flex;align-items:center;color:#aaa}
-  .bw-bar{position:relative;height:26px;background:#181818;display:flex;align-items:center;gap:6px;padding:0 8px;border-bottom:1px solid #262626}
-  .bw-url{flex:1;height:16px;border-radius:8px;background:#0b0b0b;font-size:7.5px;color:#7d7d7d;display:flex;align-items:center;padding:0 9px;white-space:nowrap;overflow:hidden}
-  .bw-ico{position:relative;width:17px;height:17px;border-radius:4px;display:grid;place-items:center;font-size:9px;color:#9a9a9a;flex:none}
-  .bw-ico.ts{background:#fff;color:#000;font-weight:800;font-size:6.5px;letter-spacing:.02em;transition:box-shadow .3s}
-  .bw-ico.ts.hit{box-shadow:0 0 0 3px rgba(255,255,255,.25)}
-  .bw-body{position:relative;flex:1;display:flex;min-height:0}
-  .pg{position:relative;flex:1;padding:10px 18px;overflow:hidden}
-  .pg-h{font:700 13px 'JetBrains Mono',monospace;color:#fff;letter-spacing:.02em}
-  .pg-s{font-size:7.5px;color:#777;margin:2px 0 8px}
-  .pg-prog{position:relative;height:2px;background:#262626;margin-bottom:9px}
-  .pg-prog i{position:absolute;left:0;top:0;bottom:0;width:0;background:#fff;transition:width .5s var(--ease)}
-  .q{position:relative;padding:5px 0 6px;border-top:1px solid #1f1f1f}
-  .q .qt{font-size:8.5px;color:#cfcfcf;margin-bottom:5px}
-  .q .qt b{color:#777;font-weight:400;margin-right:4px}
-  .q .ok{position:absolute;right:0;top:6px;font-size:8px;color:#fff;opacity:0;transform:scale(.4);transition:opacity .3s,transform .4s var(--ease)}
-  .q.done .ok{opacity:1;transform:none}
-  .o{position:relative;display:inline-flex;gap:4px;align-items:center;padding:2px 7px;border:1px solid #2c2c2c;border-radius:4px;margin-right:4px;font-size:8px;color:#9a9a9a;transition:border-color .3s,color .3s,background .3s}
-  .o i{width:7px;height:7px;border:1px solid #666;border-radius:50%;transition:background .3s,border-color .3s}
-  .o.sel{border-color:#fff;color:#fff;background:#1d1d1d}
-  .o.sel i{border-color:#fff;background:#fff;box-shadow:inset 0 0 0 1.5px #1d1d1d}
-  .gm{position:relative;width:0;flex:none;overflow:hidden;background:#0a0a0a;border-left:1px solid #262626;transition:width .7s var(--ease)}
-  .gm.on{width:150px}
-  .gm-in{width:150px;padding:9px 9px 0;display:flex;flex-direction:column;height:100%}
-  .gm-h{font-size:8.5px;color:#fff;letter-spacing:.06em;margin-bottom:8px;display:flex;gap:5px;align-items:center}
-  .gm-h i{font-style:normal;font-size:10px}
-  .gm-log{display:flex;flex-direction:column;gap:4px;justify-content:flex-end;flex:1;overflow:hidden;padding-bottom:9px}
-  .bb{max-width:118px;padding:3px 6px;border-radius:6px;font-size:7.5px;animation:bbin .3s var(--ease) both}
-  .bb.u{align-self:flex-end;background:#222;color:#bdbdbd}
-  .bb.a{align-self:flex-start;background:#fff;color:#000;font-weight:700}
-  .bb.t{align-self:flex-start;background:#1a1a1a;color:#888;letter-spacing:.15em}
+  .clip .bw{position:absolute;inset:0;display:flex;flex-direction:column;background:#101010;font:9px/1.35 'JetBrains Mono',monospace;color:#d8d8d8}
+  .clip .bw-tabs{position:relative;height:22px;background:#070707;display:flex;align-items:flex-end;padding-left:46px}
+  .clip .bw-tabs b{position:absolute;left:10px;top:8px;display:flex;gap:4px}
+  .clip .bw-tabs b i{width:6px;height:6px;border-radius:50%;background:#3a3a3a}
+  .clip .bw-tab{height:16px;padding:0 12px;background:#181818;border-radius:5px 5px 0 0;font-size:7.5px;display:flex;align-items:center;color:#aaa}
+  .clip .bw-bar{position:relative;height:26px;background:#181818;display:flex;align-items:center;gap:6px;padding:0 8px;border-bottom:1px solid #262626}
+  .clip .bw-url{flex:1;height:16px;border-radius:8px;background:#0b0b0b;font-size:7.5px;color:#7d7d7d;display:flex;align-items:center;padding:0 9px;white-space:nowrap;overflow:hidden}
+  .clip .bw-ico{position:relative;width:17px;height:17px;border-radius:4px;display:grid;place-items:center;font-size:9px;color:#9a9a9a;flex:none}
+  .clip .bw-ico.ts{background:#fff;color:#000;font-weight:800;font-size:6.5px;letter-spacing:.02em;transition:box-shadow .3s}
+  .clip .bw-ico.ts.hit{box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+  .clip .bw-body{position:relative;flex:1;display:flex;min-height:0}
+  .clip .pg{position:relative;flex:1;padding:10px 18px;overflow:hidden}
+  .clip .pg-h{font:700 13px 'JetBrains Mono',monospace;color:#fff;letter-spacing:.02em}
+  .clip .pg-s{font-size:7.5px;color:#777;margin:2px 0 8px}
+  .clip .pg-prog{position:relative;height:2px;background:#262626;margin-bottom:9px}
+  .clip .pg-prog i{position:absolute;left:0;top:0;bottom:0;width:0;background:#fff;transition:width .5s var(--ease)}
+  .clip .q{position:relative;padding:5px 0 6px;border-top:1px solid #1f1f1f}
+  .clip .q .qt{font-size:8.5px;color:#cfcfcf;margin-bottom:5px}
+  .clip .q .qt b{color:#777;font-weight:400;margin-right:4px}
+  .clip .q .ok{position:absolute;right:0;top:6px;font-size:8px;color:#fff;opacity:0;transform:scale(.4);transition:opacity .3s,transform .4s var(--ease)}
+  .clip .q.done .ok{opacity:1;transform:none}
+  .clip .o{position:relative;display:inline-flex;gap:4px;align-items:center;padding:2px 7px;border:1px solid #2c2c2c;border-radius:4px;margin-right:4px;font-size:8px;color:#9a9a9a;transition:border-color .3s,color .3s,background .3s}
+  .clip .o i{width:7px;height:7px;border:1px solid #666;border-radius:50%;transition:background .3s,border-color .3s}
+  .clip .o.sel{border-color:#fff;color:#fff;background:#1d1d1d}
+  .clip .o.sel i{border-color:#fff;background:#fff;box-shadow:inset 0 0 0 1.5px #1d1d1d}
+  .clip .gm{position:relative;width:0;flex:none;overflow:hidden;background:#0a0a0a;border-left:1px solid #262626;transition:width .7s var(--ease)}
+  .clip .gm.on{width:150px}
+  .clip .gm-in{width:150px;padding:9px 9px 0;display:flex;flex-direction:column;height:100%}
+  .clip .gm-h{font-size:8.5px;color:#fff;letter-spacing:.06em;margin-bottom:8px;display:flex;gap:5px;align-items:center}
+  .clip .gm-h i{font-style:normal;font-size:10px}
+  .clip .gm-log{display:flex;flex-direction:column;gap:4px;justify-content:flex-end;flex:1;overflow:hidden;padding-bottom:9px}
+  .clip .bb{max-width:118px;padding:3px 6px;border-radius:6px;font-size:7.5px;animation:bbin .3s var(--ease) both}
+  .clip .bb.u{align-self:flex-end;background:#222;color:#bdbdbd}
+  .clip .bb.a{align-self:flex-start;background:#fff;color:#000;font-weight:700}
+  .clip .bb.t{align-self:flex-start;background:#1a1a1a;color:#888;letter-spacing:.15em}
   @keyframes bbin{from{opacity:0;transform:translateY(5px)}}
-  .pop{position:absolute;right:6px;top:52px;width:168px;z-index:3;background:#f3f3f3;color:#000;border-radius:7px;padding:9px;box-shadow:0 12px 30px rgba(0,0,0,.6);
+  .clip .pop{position:absolute;right:6px;top:52px;width:168px;z-index:3;background:#f3f3f3;color:#000;border-radius:7px;padding:9px;box-shadow:0 12px 30px rgba(0,0,0,.6);
     opacity:0;transform:translateY(-6px) scale(.95);transform-origin:top right;transition:opacity .35s,transform .45s var(--ease);font-size:7.5px}
-  .pop.on{opacity:1;transform:none}
-  .pop .ph{font-weight:800;font-size:9.5px;margin-bottom:7px}
-  .pop .pl{font-size:6.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin-bottom:3px}
-  .pop .seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #c9c9c9;border-radius:5px;overflow:hidden;margin-bottom:7px}
-  .pop .seg span{position:relative;text-align:center;padding:4px 0;font-weight:700;font-size:6.8px;transition:background .3s,color .3s}
-  .pop .seg span + span{border-left:1px solid #c9c9c9}
-  .pop .seg span.on{background:#000;color:#fff}
-  .pop .tg{position:relative;display:flex;justify-content:space-between;align-items:center;padding:3px 0;font-size:7px}
-  .pop .tg u{position:relative;width:18px;height:10px;border-radius:5px;background:#c9c9c9;transition:background .3s}
-  .pop .tg u::after{content:'';position:absolute;left:1px;top:1px;width:8px;height:8px;border-radius:50%;background:#fff;transition:transform .3s var(--ease)}
-  .pop .tg.on u{background:#000}
-  .pop .tg.on u::after{transform:translateX(8px)}
-  .pop .btns{display:grid;grid-template-columns:2fr 1fr;gap:5px;margin-top:7px}
-  .pop .btns span{position:relative;text-align:center;padding:5px 0;border-radius:5px;border:1px solid #c9c9c9;font-weight:800;font-size:7.5px;transition:opacity .3s}
-  .pop .btns .go{background:#000;color:#fff;border-color:#000}
-  .pop .btns .go.busy{opacity:.45}
+  .clip .pop.on{opacity:1;transform:none}
+  .clip .pop .ph{font-weight:800;font-size:9.5px;margin-bottom:7px}
+  .clip .pop .pl{font-size:6.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin-bottom:3px}
+  .clip .pop .seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #c9c9c9;border-radius:5px;overflow:hidden;margin-bottom:7px}
+  .clip .pop .seg span{position:relative;text-align:center;padding:4px 0;font-weight:700;font-size:6.8px;transition:background .3s,color .3s}
+  .clip .pop .seg span + span{border-left:1px solid #c9c9c9}
+  .clip .pop .seg span.on{background:#000;color:#fff}
+  .clip .pop .tg{position:relative;display:flex;justify-content:space-between;align-items:center;padding:3px 0;font-size:7px}
+  .clip .pop .tg u{position:relative;width:18px;height:10px;border-radius:5px;background:#c9c9c9;transition:background .3s}
+  .clip .pop .tg u::after{content:'';position:absolute;left:1px;top:1px;width:8px;height:8px;border-radius:50%;background:#fff;transition:transform .3s var(--ease)}
+  .clip .pop .tg.on u{background:#000}
+  .clip .pop .tg.on u::after{transform:translateX(8px)}
+  .clip .pop .btns{display:grid;grid-template-columns:2fr 1fr;gap:5px;margin-top:7px}
+  .clip .pop .btns span{position:relative;text-align:center;padding:5px 0;border-radius:5px;border:1px solid #c9c9c9;font-weight:800;font-size:7.5px;transition:opacity .3s}
+  .clip .pop .btns .go{background:#000;color:#fff;border-color:#000}
+  .clip .pop .btns .go.busy{opacity:.45}
   /* OneDesk clip: real app screenshots (demo data), crossfaded under a simulated cursor */
   .clip .fr{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .35s ease}
   .clip .fr.on{opacity:1}
   .clip .fr.type{opacity:1;clip-path:inset(0 62.5% 0 0)}
   .clip .fr.type.go{clip-path:inset(0 16% 0 0);transition:clip-path 1.9s steps(34)}
   .clip .fr.type.full{clip-path:none}
-  .cc{position:absolute;left:240px;top:210px;z-index:6;width:13px;height:18px;margin:-2px 0 0 -2px;transition-property:left,top;transition-timing-function:cubic-bezier(.6,0,.2,1);pointer-events:none}
-  .cc svg{display:block;width:100%;height:100%;transition:transform .15s}
-  .cc.dn svg{transform:scale(.8)}
-  .cc .rp{position:absolute;left:2px;top:2px;width:22px;height:22px;margin:-11px 0 0 -11px;border:1.5px solid #fff;border-radius:50%;opacity:0}
-  .cc.dn .rp{animation:rp .5s ease-out}
+  .clip .cc{position:absolute;left:240px;top:210px;z-index:6;width:13px;height:18px;margin:-2px 0 0 -2px;transition-property:left,top;transition-timing-function:cubic-bezier(.6,0,.2,1);pointer-events:none}
+  .clip .cc svg{display:block;width:100%;height:100%;transition:transform .15s}
+  .clip .cc.dn svg{transform:scale(.8)}
+  .clip .cc .rp{position:absolute;left:2px;top:2px;width:22px;height:22px;margin:-11px 0 0 -11px;border:1.5px solid #fff;border-radius:50%;opacity:0}
+  .clip .cc.dn .rp{animation:rp .5s ease-out}
   @keyframes rp{from{opacity:.9;transform:scale(.3)}to{opacity:0;transform:scale(1.4)}}
-  .fin{position:absolute;left:50%;top:50%;z-index:7;transform:translate(-50%,-50%) scale(.9);opacity:0;background:#fff;color:#000;padding:9px 16px;
+  .clip .fin{position:absolute;left:50%;top:50%;z-index:7;transform:translate(-50%,-50%) scale(.9);opacity:0;background:#fff;color:#000;padding:9px 16px;
     font:800 12px 'JetBrains Mono',monospace;letter-spacing:.08em;transition:opacity .35s,transform .5s var(--ease)}
-  .fin.on{opacity:1;transform:translate(-50%,-50%)}
+  .clip .fin.on{opacity:1;transform:translate(-50%,-50%)}
 </style>
 </head>
 <body class="loading">
+<noscript><style>#loader{display:none!important}body.loading{overflow:auto!important}</style></noscript>
+<script>
+// fail-safe: whatever happens with the 3D or the scripts below, the loader never stays up longer than 8s
+setTimeout(function () {
+  if (window.__entered) return;
+  var l = document.getElementById('loader'), b = document.body;
+  if (l) { l.className += ' done'; setTimeout(function () { l.style.display = 'none'; }, 1200); }
+  b.className = b.className.replace('loading', '') + ' entered';
+  window.__entered = true;
+  try { window.dispatchEvent(new Event('site:enter')); } catch (e) {
+    var ev = document.createEvent('Event'); ev.initEvent('site:enter', false, false); window.dispatchEvent(ev);
+  }
+}, 8000);
+</script>
 
 <!-- ================= LOADER ================= -->
 <!-- ink filter: b/w + posterize + rough edges, turns any picture into a manga-ink look -->
@@ -430,7 +444,7 @@ window.scrollTo({ top: 0, behavior: 'instant' });
   const t0 = performance.now();
   const MIN = 1800;
   let shown = 0;
-  setTimeout(() => { window.__sceneReady = true; }, 7000); // fallback if 3D fails
+  setTimeout(() => { window.__sceneReady = true; }, 4500); // fallback if 3D fails or is slow
 
   function tick(now){
     const target = window.__sceneReady ? 100 : 90;
@@ -445,6 +459,7 @@ window.scrollTo({ top: 0, behavior: 'instant' });
 
   function finish(){
     setTimeout(() => {
+      if (window.__entered) return;
       window.scrollTo({ top: 0, behavior: 'instant' });
       loader.classList.add('done');
       document.body.classList.remove('loading');
@@ -773,8 +788,14 @@ import * as THREE from 'three';
 
 const canvas = document.getElementById('webgl');
 const IS_MOBILE = matchMedia('(max-width: 760px), (hover: none)').matches;
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, IS_MOBILE ? 1.5 : 2));
+// weak phones (≤4 GB RAM or ≤4 cores): render at 1x so the page stays smooth
+const LOW_END = IS_MOBILE && ((navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4);
+const renderer = (() => {
+  try { return new THREE.WebGLRenderer({ canvas, antialias: !LOW_END, alpha: true, powerPreference: 'high-performance' }); }
+  catch (e) { canvas.style.display = 'none'; window.__sceneReady = true; throw e; } // no WebGL: the site works without the sword
+})();
+canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); canvas.style.display = 'none'; });
+renderer.setPixelRatio(Math.min(devicePixelRatio, LOW_END ? 1 : IS_MOBILE ? 1.5 : 2));
 renderer.setSize(innerWidth, innerHeight, false);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
@@ -1245,7 +1266,11 @@ function frame() {
   if (first) { first = false; window.__sceneReady = true; }
   requestAnimationFrame(frame);
 }
-frame();
+// compile shaders off the main thread where the browser can, so weak phones don't freeze on the first frame
+Promise.race([
+  renderer.compileAsync ? renderer.compileAsync(scene, camera) : Promise.resolve(),
+  new Promise(r => setTimeout(r, 2500)),
+]).catch(() => {}).then(frame);
 </script>
 </body>
 </html>
