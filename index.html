@@ -226,9 +226,6 @@
   .clip .stage{position:absolute;left:0;top:0;width:480px;height:300px;transform-origin:0 0;opacity:0;transition:opacity .45s ease}
   .clip .scn{position:absolute;inset:0;transform-origin:100% 0;transition:transform 1s var(--ease)}
   .clip .scn.zoom{transform:scale(1.55)}
-  .clip .rec{position:absolute;right:9px;top:7px;z-index:5;font:8px 'JetBrains Mono',monospace;letter-spacing:.2em;color:#fff;opacity:.55;display:flex;gap:5px;align-items:center}
-  .clip .rec i{width:6px;height:6px;border-radius:50%;background:var(--red);animation:recb 1.2s steps(2) infinite}
-  @keyframes recb{50%{opacity:0}}
   .clip .bw{position:absolute;inset:0;display:flex;flex-direction:column;background:#101010;font:9px/1.35 'JetBrains Mono',monospace;color:#d8d8d8}
   .clip .bw-tabs{position:relative;height:22px;background:#070707;display:flex;align-items:flex-end;padding-left:46px}
   .clip .bw-tabs b{position:absolute;left:10px;top:8px;display:flex;gap:4px}
@@ -237,8 +234,9 @@
   .clip .bw-bar{position:relative;height:26px;background:#181818;display:flex;align-items:center;gap:6px;padding:0 8px;border-bottom:1px solid #262626}
   .clip .bw-url{flex:1;height:16px;border-radius:8px;background:#0b0b0b;font-size:7.5px;color:#7d7d7d;display:flex;align-items:center;padding:0 9px;white-space:nowrap;overflow:hidden}
   .clip .bw-ico{position:relative;width:17px;height:17px;border-radius:4px;display:grid;place-items:center;font-size:9px;color:#9a9a9a;flex:none}
-  .clip .bw-ico.ts{background:#fff;color:#000;font-weight:800;font-size:6.5px;letter-spacing:.02em;transition:box-shadow .3s}
-  .clip .bw-ico.ts.hit{box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+  .clip .bw-ico.ts{transition:box-shadow .3s,background .3s}
+  .clip .bw-ico.ts img{width:13px;height:13px;display:block;border-radius:3px}
+  .clip .bw-ico.ts.hit{background:#2a2a2a;box-shadow:0 0 0 2px rgba(79,107,237,.45)}
   .clip .bw-body{position:relative;flex:1;display:flex;min-height:0}
   .clip .pg{position:relative;flex:1;padding:10px 18px;overflow:hidden}
   .clip .pg-h{font:700 13px 'JetBrains Mono',monospace;color:#fff;letter-spacing:.02em}
@@ -265,24 +263,30 @@
   .clip .bb.a{align-self:flex-start;background:#fff;color:#000;font-weight:700}
   .clip .bb.t{align-self:flex-start;background:#1a1a1a;color:#888;letter-spacing:.15em}
   @keyframes bbin{from{opacity:0;transform:translateY(5px)}}
-  .clip .pop{position:absolute;right:6px;top:52px;width:168px;z-index:3;background:#f3f3f3;color:#000;border-radius:7px;padding:9px;box-shadow:0 12px 30px rgba(0,0,0,.6);
-    opacity:0;transform:translateY(-6px) scale(.95);transform-origin:top right;transition:opacity .35s,transform .45s var(--ease);font-size:7.5px}
-  .clip .pop.on{opacity:1;transform:none}
-  .clip .pop .ph{font-weight:800;font-size:9.5px;margin-bottom:7px}
-  .clip .pop .pl{font-size:6.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin-bottom:3px}
-  .clip .pop .seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #c9c9c9;border-radius:5px;overflow:hidden;margin-bottom:7px}
-  .clip .pop .seg span{position:relative;text-align:center;padding:4px 0;font-weight:700;font-size:6.8px;transition:background .3s,color .3s}
-  .clip .pop .seg span + span{border-left:1px solid #c9c9c9}
-  .clip .pop .seg span.on{background:#000;color:#fff}
-  .clip .pop .tg{position:relative;display:flex;justify-content:space-between;align-items:center;padding:3px 0;font-size:7px}
-  .clip .pop .tg u{position:relative;width:18px;height:10px;border-radius:5px;background:#c9c9c9;transition:background .3s}
-  .clip .pop .tg u::after{content:'';position:absolute;left:1px;top:1px;width:8px;height:8px;border-radius:50%;background:#fff;transition:transform .3s var(--ease)}
-  .clip .pop .tg.on u{background:#000}
-  .clip .pop .tg.on u::after{transform:translateX(8px)}
-  .clip .pop .btns{display:grid;grid-template-columns:2fr 1fr;gap:5px;margin-top:7px}
-  .clip .pop .btns span{position:relative;text-align:center;padding:5px 0;border-radius:5px;border:1px solid #c9c9c9;font-weight:800;font-size:7.5px;transition:opacity .3s}
-  .clip .pop .btns .go{background:#000;color:#fff;border-color:#000}
-  .clip .pop .btns .go.busy{opacity:.45}
+  /* popup: same layout and sizes as the real extension popup (340px wide), shrunk into the scene */
+  .clip .pop{position:absolute;right:6px;top:47px;width:340px;z-index:3;box-sizing:border-box;padding:14px;display:grid;gap:12px;
+    background:#1f1f22;color:#e8e8e8;border:1px solid #3a3a3e;border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.6);
+    font:13px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+    opacity:0;transform-origin:top right;transform:scale(.45) translateY(-14px);transition:opacity .35s,transform .45s var(--ease)}
+  .clip .pop.on{opacity:1;transform:scale(.45)}
+  .clip .pop .ph{font-size:15px;font-weight:700}
+  .clip .pop .pl{font-size:11px;text-transform:uppercase;letter-spacing:.04em;opacity:.65;margin-bottom:6px}
+  .clip .pop .seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(127,127,127,.3);border-radius:8px;overflow:hidden}
+  .clip .pop .seg.s4{grid-template-columns:repeat(4,1fr)}
+  .clip .pop .seg span{padding:9px 6px;text-align:center;font-weight:600;line-height:1.25;transition:background .3s,color .3s}
+  .clip .pop .seg span + span{border-left:1px solid rgba(127,127,127,.3)}
+  .clip .pop .seg span.on{background:#4f6bed;color:#fff}
+  .clip .pop .ck{display:flex;gap:8px;align-items:flex-start}
+  .clip .pop .ck u{flex:none;width:13px;height:13px;margin-top:2px;border:1px solid #8a8a8e;border-radius:3px;background:#2a2a2e;
+    display:grid;place-items:center;font:700 10px/1 system-ui,sans-serif;color:transparent;text-decoration:none;transition:background .2s,color .2s}
+  .clip .pop .ck.on u{background:#d6d6da;border-color:#d6d6da;color:#1f1f22}
+  .clip .pop .ck small{display:block;font-size:11px;opacity:.6;margin-top:1px}
+  .clip .pop .btns{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+  .clip .pop .btns span{padding:9px;border-radius:8px;border:1px solid rgba(127,127,127,.3);text-align:center;font-weight:600;transition:opacity .3s}
+  .clip .pop .btns .go{background:#4f6bed;border-color:#4f6bed;color:#fff}
+  .clip .pop .btns .go.busy{opacity:.5}
+  .clip .pop .st{font-weight:600;min-height:18px}
+  .clip .scn.zoom2{transform:scale(1.24)}
   /* OneDesk clip: real app screenshots (demo data), crossfaded under a simulated cursor */
   .clip .fr{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .35s ease}
   .clip .fr.on{opacity:1}
@@ -635,9 +639,15 @@ window.scrollTo({ top: 0, behavior: 'instant' });
 
   // ---------- simulated demo: browser → click the extension → zoom → pick options → Start → Gemini answers the quiz ----------
   const CLIP_L = {
-    ru: { where: 'Где тест', auto: 'Сам листать страницы', dbl: 'Перепроверка ответов', start: '▶ Старт', stop: '■ Стоп', busy: 'Работаю…', sub: '4 вопроса · English', done: 'ГОТОВО · 4/4', tab: 'English test' },
-    ua: { where: 'Де тест', auto: 'Гортати сторінки самому', dbl: 'Перевірка відповідей', start: '▶ Старт', stop: '■ Стоп', busy: 'Працюю…', sub: '4 питання · English', done: 'ГОТОВО · 4/4', tab: 'English test' },
-    en: { where: 'Test on', auto: 'Turn pages by itself', dbl: 'Double-check answers', start: '▶ Start', stop: '■ Stop', busy: 'Working…', sub: '4 questions · English', done: 'DONE · 4/4', tab: 'English test' },
+    ru: { where: 'Где тест', gf: 'Google Формы', acc: 'Точность (антидетект)', del: 'Задержка перед ответом', dl: ['Мин', '1м', '3м', '5м'],
+          auto: 'Сам листать страницы («Наступна сторінка», «Далее»)', dbl: 'Перепроверка ответов',
+          start: '▶ Старт', stop: '■ Стоп', busy: 'Работаю…', sub: '4 вопроса · English', done: 'ГОТОВО · 4/4', tab: 'English test' },
+    ua: { where: 'Де тест', gf: 'Google Форми', acc: 'Точність (антидетект)', del: 'Затримка перед відповіддю', dl: ['Мін', '1хв', '3хв', '5хв'],
+          auto: 'Сам гортати сторінки («Наступна сторінка», «Далі»)', dbl: 'Перевірка відповідей',
+          start: '▶ Старт', stop: '■ Стоп', busy: 'Працюю…', sub: '4 питання · English', done: 'ГОТОВО · 4/4', tab: 'English test' },
+    en: { where: 'Test on', gf: 'Google Forms', acc: 'Accuracy (anti-detect)', del: 'Delay before answering', dl: ['Min', '1m', '3m', '5m'],
+          auto: 'Turn pages by itself ("Next page")', dbl: 'Double-check answers',
+          start: '▶ Start', stop: '■ Stop', busy: 'Working…', sub: '4 questions · English', done: 'DONE · 4/4', tab: 'English test' },
   };
   const QUIZ = [
     ['She ___ to school every day.', ['go', 'goes', 'going'], 1],
@@ -652,7 +662,7 @@ window.scrollTo({ top: 0, behavior: 'instant' });
         <div class="bw-tabs"><b><i></i><i></i><i></i></b><div class="bw-tab">${T.tab}</div></div>
         <div class="bw-bar"><span class="bw-ico">‹</span><span class="bw-ico">↻</span>
           <div class="bw-url">docs.google.com/forms/d/…/viewform</div>
-          <span class="bw-ico ts">TS</span><span class="bw-ico">⋮</span></div>
+          <span class="bw-ico ts"><img src="assets/solver/icon.png" alt=""></span><span class="bw-ico">⋮</span></div>
         <div class="bw-body">
           <div class="pg"><div class="pg-h">English Test</div><div class="pg-s">${T.sub}</div><div class="pg-prog"><i></i></div>
             ${QUIZ.map((q, i) => `<div class="q"><div class="qt"><b>${i + 1}.</b>${q[0]}</div>${q[1].map(o => `<span class="o"><i></i>${o}</span>`).join('')}<span class="ok">✓</span></div>`).join('')}
@@ -660,31 +670,36 @@ window.scrollTo({ top: 0, behavior: 'instant' });
           <div class="gm"><div class="gm-in"><div class="gm-h"><i>✦</i>Gemini</div><div class="gm-log"></div></div></div>
         </div>
       </div>
-      <div class="pop"><div class="ph">Test Solver</div><div class="pl">${T.where}</div>
-        <div class="seg"><span>Forms</span><span>Classtime</span><span class="on">Moodle</span></div>
-        <div class="tg on"><span>${T.auto}</span><u></u></div><div class="tg tg2"><span>${T.dbl}</span><u></u></div>
+      <div class="pop"><div class="ph">Test Solver</div>
+        <div><div class="pl">${T.where}</div><div class="seg sp"><span>${T.gf}</span><span>Classtime</span><span>Moodle</span></div></div>
+        <div><div class="pl">${T.acc}</div><div class="seg sa"><span>100%</span><span>80%</span><span>70%</span></div></div>
+        <div><div class="pl">${T.del}</div><div class="seg s4 sd">${T.dl.map(d => `<span>${d}</span>`).join('')}</div></div>
+        <div class="ck ck1"><u>✓</u><span>${T.auto}</span></div>
+        <div class="ck ck2"><u>✓</u><span>${T.dbl}</span></div>
         <div class="btns"><span class="go">${T.start}</span><span>${T.stop}</span></div></div>
       <div class="cc"><svg viewBox="0 0 13 18"><path d="M1 1v14l3.6-3.4 2.6 5.6 2.3-1-2.6-5.5H12z" fill="#fff" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/></svg><span class="rp"></span></div>
       <div class="fin">${T.done}</div>
-    </div><div class="rec"><i></i>DEMO</div></div></div>`;
+    </div></div></div>`;
     const clip = host.querySelector('.clip'), stage = host.querySelector('.stage'), scn = host.querySelector('.scn');
     const $c = s => host.querySelector(s), $$c = s => [...host.querySelectorAll(s)];
     const cc = $c('.cc'), ts = $c('.bw-ico.ts'), pop = $c('.pop'), gm = $c('.gm'), log = $c('.gm-log');
-    const segs = $$c('.seg span'), tg2 = $c('.tg2'), go = $c('.go'), prog = $c('.pg-prog i'), fin = $c('.fin'), qs = $$c('.q');
+    const sp = $$c('.sp span'), sa = $$c('.sa span'), sd = $$c('.sd span'), ck1 = $c('.ck1'), ck2 = $c('.ck2'), go = $c('.go'), prog = $c('.pg-prog i'), fin = $c('.fin'), qs = $$c('.q');
     const fit = () => { stage.style.transform = `scale(${clip.clientWidth / 480})`; };
     const ro = new ResizeObserver(fit); ro.observe(clip); fit();
     let alive = true;
     const wait = ms => new Promise((res, rej) => setTimeout(() => alive ? res() : rej(new Error('stop')), ms));
-    // centre of an element in scene coordinates (offsets ignore the zoom transform)
-    const at = el => { let x = 0, y = 0, e = el; while (e && e !== scn) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return [x + el.offsetWidth / 2, y + el.offsetHeight / 2]; };
+    // centre of an element in scene coordinates (works through the zoom and the shrunken popup)
+    const at = el => { const a = scn.getBoundingClientRect(), b = el.getBoundingClientRect(), k = a.width / 480 || 1;
+      return [(b.left - a.left + b.width / 2) / k, (b.top - a.top + b.height / 2) / k]; };
+    const pick = (list, i) => list.forEach((x, j) => x.classList.toggle('on', j === i));
     const move = async (el, ms) => { const [x, y] = at(el); cc.style.transitionDuration = ms + 'ms'; cc.style.left = x + 'px'; cc.style.top = y + 'px'; await wait(ms + 60); };
     const moveXY = async (x, y, ms) => { cc.style.transitionDuration = ms + 'ms'; cc.style.left = x + 'px'; cc.style.top = y + 'px'; await wait(ms + 60); };
     const click = async () => { cc.classList.remove('dn'); void cc.offsetWidth; cc.classList.add('dn'); await wait(220); cc.classList.remove('dn'); await wait(120); };
     const say = (cls, text) => { const b = document.createElement('div'); b.className = 'bb ' + cls; b.textContent = text; log.appendChild(b); while (log.children.length > 9) log.firstChild.remove(); return b; };
     function reset() {
       cc.style.transitionDuration = '0ms'; cc.style.left = '230px'; cc.style.top = '215px';
-      scn.classList.remove('zoom'); pop.classList.remove('on'); gm.classList.remove('on'); fin.classList.remove('on'); ts.classList.remove('hit');
-      segs.forEach((s, i) => s.classList.toggle('on', i === 2)); tg2.classList.remove('on'); go.classList.remove('busy'); go.textContent = T.start;
+      scn.classList.remove('zoom2'); pop.classList.remove('on'); gm.classList.remove('on'); fin.classList.remove('on'); ts.classList.remove('hit');
+      pick(sp, 2); pick(sa, 0); pick(sd, 0); ck1.classList.remove('on'); ck2.classList.remove('on'); go.classList.remove('busy'); go.textContent = T.start;
       $$c('.o').forEach(o => o.classList.remove('sel')); qs.forEach(q => q.classList.remove('done')); prog.style.width = '0'; log.innerHTML = '';
     }
     async function run() {
@@ -692,11 +707,14 @@ window.scrollTo({ top: 0, behavior: 'instant' });
         reset(); await wait(60);
         stage.style.opacity = '1'; await wait(700);
         await move(ts, 1100); ts.classList.add('hit'); await click();
-        scn.classList.add('zoom'); pop.classList.add('on'); await wait(1000);
-        await move(segs[0], 700); await click(); segs.forEach((s, i) => s.classList.toggle('on', i === 0)); await wait(350);
-        await move(tg2.querySelector('u'), 600); await click(); tg2.classList.add('on'); await wait(350);
-        await move(go, 600); await click(); go.classList.add('busy'); go.textContent = T.busy; await wait(550);
-        pop.classList.remove('on'); ts.classList.remove('hit'); scn.classList.remove('zoom'); await wait(500);
+        scn.classList.add('zoom2'); pop.classList.add('on'); await wait(1100);
+        await move(sp[0], 650); await click(); pick(sp, 0); await wait(300);
+        await move(sa[1], 550); await click(); pick(sa, 1); await wait(300);
+        await move(sd[1], 550); await click(); pick(sd, 1); await wait(300);
+        await move(ck1.querySelector('u'), 550); await click(); ck1.classList.add('on'); await wait(250);
+        await move(ck2.querySelector('u'), 450); await click(); ck2.classList.add('on'); await wait(300);
+        await move(go, 550); await click(); go.classList.add('busy'); go.textContent = T.busy; await wait(650);
+        pop.classList.remove('on'); ts.classList.remove('hit'); scn.classList.remove('zoom2'); await wait(500);
         gm.classList.add('on'); moveXY(70, 285, 900); await wait(800);
         for (let i = 0; i < QUIZ.length; i++) {
           const [text, opts, right] = QUIZ[i];
@@ -719,7 +737,7 @@ window.scrollTo({ top: 0, behavior: 'instant' });
     const F = [1, 2, 3, 4, 5].map(n => `<img class="fr" src="assets/onedesk/f${n}.jpg" alt="" decoding="async">`).join('');
     host.innerHTML = `<div class="clip"><div class="stage"><div class="scn">${F}
       <div class="cc"><svg viewBox="0 0 13 18"><path d="M1 1v14l3.6-3.4 2.6 5.6 2.3-1-2.6-5.5H12z" fill="#fff" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/></svg><span class="rp"></span></div>
-    </div><div class="rec"><i></i>DEMO</div></div></div>`;
+    </div></div></div>`;
     const clip = host.querySelector('.clip'), stage = host.querySelector('.stage'), scn = host.querySelector('.scn');
     const fr = [...host.querySelectorAll('.fr')], cc = host.querySelector('.cc');
     const fit = () => { stage.style.transform = `scale(${clip.clientWidth / 480})`; };
