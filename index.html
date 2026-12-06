@@ -808,14 +808,15 @@ import * as THREE from 'three';
 
 const canvas = document.getElementById('webgl');
 const IS_MOBILE = matchMedia('(max-width: 760px), (hover: none)').matches;
-// weak phones (≤4 GB RAM or ≤4 cores): render at 1x so the page stays smooth
-const LOW_END = IS_MOBILE && ((navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4);
+// sharp everywhere: up to 2x pixels (on a 3x phone screen 2x looks the same) with antialiasing;
+// if a device can't keep up, the loop below steps the resolution down a little at a time
+let DPR = Math.min(devicePixelRatio || 1, 2);
 const renderer = (() => {
-  try { return new THREE.WebGLRenderer({ canvas, antialias: !LOW_END, alpha: true, powerPreference: 'high-performance' }); }
+  try { return new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
   catch (e) { canvas.style.display = 'none'; window.__sceneReady = true; throw e; } // no WebGL: the site works without the sword
 })();
 canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); canvas.style.display = 'none'; });
-renderer.setPixelRatio(Math.min(devicePixelRatio, LOW_END ? 1 : IS_MOBILE ? 1.5 : 2));
+renderer.setPixelRatio(DPR);
 renderer.setSize(innerWidth, innerHeight, false);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
@@ -1230,7 +1231,20 @@ const clock = new THREE.Clock();
 let prog = 0;
 let spinAngle = 0, tiltX = 0, tiltY = 0, first = true;
 
+// adaptive resolution: every 90 frames check the average frame time; if it's slower than ~40 fps, lower the
+// pixel ratio one step (never below 1, never back up, so it doesn't flicker between sizes)
+let perfN = 0, perfT = 0, perfLast = 0, perfFrom = performance.now() + 2500; // skip the first seconds (shader warm-up, intro)
+function adaptRes(now) {
+  if (document.hidden || now < perfFrom) { perfLast = now; return; }
+  if (perfLast) { perfT += now - perfLast; perfN++; }
+  perfLast = now;
+  if (perfN < 90) return;
+  const avg = perfT / perfN; perfN = 0; perfT = 0;
+  if (avg > 25 && DPR > 1) { DPR = Math.max(1, +(DPR - 0.25).toFixed(2)); renderer.setPixelRatio(DPR); perfFrom = now + 1000; }
+}
+
 function frame() {
+  adaptRes(performance.now());
   const dt = Math.min(clock.getDelta(), 0.05);
   const time = clock.elapsedTime;
 
