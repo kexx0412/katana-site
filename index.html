@@ -298,32 +298,8 @@
   .clip .cc.dn svg{transform:scale(.8)}
   .clip .cc .rp{position:absolute;left:2px;top:2px;width:22px;height:22px;margin:-11px 0 0 -11px;border:1.5px solid #fff;border-radius:50%;opacity:0}
   .clip .cc.dn .rp{animation:rp .5s ease-out}
-  /* MultiAgent clip: real app frames (demo instance, demo data) + an iPhone that slides in */
-  .clip .ma-fr{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .4s ease}
-  .clip .ma-fr.on{opacity:1}
-  .clip .ma-fr.type{opacity:1;clip-path:inset(0 97% 0 0)}
-  .clip .ma-fr.type.go{clip-path:inset(0 66% 0 0);transition:clip-path 1.8s steps(30)}
-  .clip .ma-fr.type.full{clip-path:none}
-  .clip .ma-dim{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:opacity .6s ease;z-index:3}
-  .clip .ma-dim.on{opacity:1}
-  .clip .ma-ph{position:absolute;right:26px;top:14px;width:128px;height:272px;z-index:5;border-radius:22px;background:#0b0b0b;padding:5px;
-    box-shadow:0 0 0 1.5px #3a3a3e,0 18px 40px rgba(0,0,0,.7);transform:translateY(330px);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-  .clip .ma-ph.on{transform:none}
-  .clip .ma-ph .scr{position:relative;width:100%;height:100%;border-radius:17px;overflow:hidden;background:#000}
-  .clip .ma-ph .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .35s ease}
-  .clip .ma-ph .scr img.on{opacity:1}
-  .clip .ma-ph .scr img.type{opacity:1;clip-path:inset(0 96% 0 0)}
-  .clip .ma-ph .scr img.type.go{clip-path:inset(0 18% 0 0);transition:clip-path 1.6s steps(26)}
-  .clip .ma-ph .scr img.type.full{clip-path:none}
-  .clip .ma-ph .isl{position:absolute;left:50%;top:9px;width:34px;height:9px;margin-left:-17px;border-radius:6px;background:#000;z-index:2}
-  .clip .ma-tap{position:absolute;z-index:7;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:rgba(255,255,255,.55);
-    box-shadow:0 0 0 1.5px rgba(255,255,255,.85);opacity:0;transition:left .55s cubic-bezier(.6,0,.2,1),top .55s cubic-bezier(.6,0,.2,1),opacity .25s,transform .15s}
-  .clip .ma-tap.on{opacity:1}
-  .clip .ma-tap.dn{transform:scale(.7)}
-  .clip .ma-cap{position:absolute;left:18px;bottom:18px;z-index:6;max-width:250px;padding:9px 12px;border-radius:10px;background:rgba(14,14,16,.86);
-    border:1px solid rgba(255,255,255,.18);font:600 11px/1.35 system-ui,-apple-system,sans-serif;color:#eee;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
-  .clip .ma-cap small{display:block;font-weight:400;font-size:9.5px;color:#a8a8ad;margin-top:3px}
-  .clip .ma-cap.on{opacity:1;transform:none}
+  /* MultiAgent clip: real screen recording of the app (demo data) */
+  .clip .ma-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#000}
   @keyframes rp{from{opacity:.9;transform:scale(.3)}to{opacity:0;transform:scale(1.4)}}
   .clip .fin{position:absolute;left:50%;top:50%;z-index:7;transform:translate(-50%,-50%) scale(.9);opacity:0;background:#fff;color:#000;padding:9px 16px;
     font:800 12px 'JetBrains Mono',monospace;letter-spacing:.08em;transition:opacity .35s,transform .5s var(--ease)}
@@ -811,77 +787,11 @@ window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   // ---------- MultiAgent: real frames of the app (demo instance, demo data); the cursor drives it, then the iPhone ----------
-  function makeMaClip(host, L) {
-    const CAP = {
-      ru: ['С iPhone: те же агенты', 'QR-код в приложении, через Tailscale с любого интернета'],
-      ua: ['З iPhone: ті самі агенти', 'QR-код у застосунку, через Tailscale з будь-якого інтернету'],
-      en: ['From an iPhone: the same agents', 'QR code in the app, over any internet with Tailscale'] }[L] || [];
-    const D = [1, 2, 3, 4, 5, 6].map(n => `<img class="ma-fr" src="assets/multiagent/d${n}.jpg" alt="" decoding="async">`).join('');
-    const PH = [1, 2, 3].map(n => `<img src="assets/multiagent/p${n}.jpg" alt="" decoding="async">`).join('');
-    host.innerHTML = `<div class="clip"><div class="stage"><div class="scn">${D}
-      <div class="cc"><svg viewBox="0 0 13 18"><path d="M1 1v14l3.6-3.4 2.6 5.6 2.3-1-2.6-5.5H12z" fill="#fff" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/></svg><span class="rp"></span></div></div>
-      <div class="ma-dim"></div>
-      <div class="ma-ph"><div class="scr"><span class="isl"></span>${PH}</div></div>
-      <div class="ma-tap"></div>
-      <div class="ma-cap">${CAP[0]}<small>${CAP[1]}</small></div>
-    </div></div>`;
-    const clip = host.querySelector('.clip'), stage = host.querySelector('.stage'), scn = host.querySelector('.scn');
-    const fr = [...host.querySelectorAll('.ma-fr')], cc = host.querySelector('.cc');
-    const ph = host.querySelector('.ma-ph'), pf = [...ph.querySelectorAll('img')], tap = host.querySelector('.ma-tap');
-    const dim = host.querySelector('.ma-dim'), cap = host.querySelector('.ma-cap');
-    const fit = () => { stage.style.transform = `scale(${clip.clientWidth / 480})`; };
-    const ro = new ResizeObserver(fit); ro.observe(clip); fit();
-    let alive = true;
-    const wait = ms => new Promise((res, rej) => setTimeout(() => alive ? res() : rej(new Error('stop')), ms));
-    // targets in the 480x300 stage (frames are 1280x800, so x0.375)
-    const P = { start: [250, 190], add: [322, 14], dlgClaude: [166, 115], chip: [336, 40], prompt: [107, 150], link: [184, 40] };
-    const move = async (k, ms) => { cc.style.transitionDuration = ms + 'ms'; cc.style.left = P[k][0] + 'px'; cc.style.top = P[k][1] + 'px'; await wait(ms + 60); };
-    const click = async () => { cc.classList.remove('dn'); void cc.offsetWidth; cc.classList.add('dn'); await wait(220); cc.classList.remove('dn'); await wait(120); };
-    const show = i => fr.forEach((f, j) => f.classList.toggle('on', j === i));
-    const zoom = (on, ox, oy) => { if (on) scn.style.transformOrigin = `${ox} ${oy}`; scn.classList.toggle('zoom2', on); };
-    // phone: 118x262 screen at (331,19) in the stage; frames are 390x844 shown at x0.31
-    const T = { tab1: [19, 53], tab2: [59, 53], input: [52, 240], send: [109, 240] };
-    const tapAt = async (k, ms = 600) => { tap.style.left = (331 + T[k][0]) + 'px'; tap.style.top = (19 + T[k][1]) + 'px'; tap.classList.add('on'); await wait(ms); };
-    const press = async () => { tap.classList.add('dn'); await wait(180); tap.classList.remove('dn'); await wait(150); };
-    const pshow = i => pf.forEach((f, j) => f.classList.toggle('on', j === i));
-    function reset() {
-      cc.style.transitionDuration = '0ms'; cc.style.left = P.start[0] + 'px'; cc.style.top = P.start[1] + 'px'; cc.style.opacity = '1';
-      fr[4].className = 'ma-fr'; pf[2].className = ''; show(0); pshow(0); scn.classList.remove('zoom2');
-      ph.classList.remove('on'); dim.classList.remove('on'); cap.classList.remove('on'); tap.classList.remove('on');
-    }
-    async function run() {
-      await Promise.all([...fr, ...pf].map(f => f.decode().catch(() => {})));
-      while (alive) {
-        reset(); await wait(60);
-        stage.style.opacity = '1'; await wait(1400);
-        // ＋ Агент → pick Claude Code
-        await move('add', 1000); await click(); show(1); await wait(1500);
-        await move('dlgClaude', 900); await click(); show(2); await wait(400);
-        // three agents work side by side
-        await move('start', 900); await wait(2200);
-        show(3); await wait(900);
-        // the link: Tests' answer goes back to Claude Code
-        await move('chip', 900); zoom(true, '100%', '0%'); await wait(2200); zoom(false); await wait(700);
-        // a new task typed into the Claude card
-        await move('prompt', 900); await click(); zoom(true, '0%', '50%'); await wait(700);
-        fr[4].className = 'ma-fr type'; void fr[4].offsetWidth; fr[4].classList.add('go'); await wait(1900);
-        fr[4].classList.add('full'); await wait(700); zoom(false); await wait(500);
-        // ⇢ menu
-        await move('link', 800); await click(); show(5); fr[4].className = 'ma-fr'; await wait(1800);
-        // iPhone
-        cc.style.opacity = '0'; dim.classList.add('on'); ph.classList.add('on'); await wait(1000);
-        cap.classList.add('on'); await wait(1200);
-        await tapAt('tab2'); await press(); pshow(1); await wait(1600);
-        await tapAt('tab1'); await press(); pshow(0); await wait(1000);
-        await tapAt('input'); await press();
-        pf[2].className = 'type'; void pf[2].offsetWidth; pf[2].classList.add('go'); await wait(1800);
-        pf[2].classList.add('full'); await wait(500);
-        await tapAt('send', 500); await press(); tap.classList.remove('on'); await wait(1900);
-        stage.style.opacity = '0'; await wait(550);
-      }
-    }
-    run().catch(() => {});
-    return () => { alive = false; ro.disconnect(); };
+  function makeMaClip(host) {
+    // real screen recording of the app (demo data): hotkey show/hide, agents, iPhone
+    host.innerHTML = `<div class="clip"><video class="ma-vid" src="assets/multiagent/demo.mp4" poster="assets/multiagent/poster.jpg" autoplay muted loop playsinline preload="auto"></video></div>`;
+    const v = host.querySelector('video'); v.play().catch(() => {});
+    return () => { v.pause(); v.removeAttribute('src'); v.load(); };
   }
 
   // hero title parallax
